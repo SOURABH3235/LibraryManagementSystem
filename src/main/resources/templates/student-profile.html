@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+
+        <h2>
+            <i class="fa-solid fa-user-graduate"></i>
+            Student Profile
+        </h2>
+
+        <a th:href="@{/student/dashboard}" class="add-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </a>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div style="text-align:center; margin-bottom:30px;">
+
+            <img th:src="@{/images/student.jpeg}"
+                 width="140"
+                 height="140"
+                 style="border-radius:50%;
+                        border:4px solid #4CAF50;
+                        object-fit:cover;">
+
+            <h2 th:text="${student.name}"
+                style="margin-top:15px;"></h2>
+
+            <p style="color:gray;">Library Member</p>
+
+        </div>
+
+        <table class="profile-table">
+
+            <tr>
+                <th>College ID</th>
+                <td th:text="${student.collegeId}"></td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td th:text="${student.email}"></td>
+            </tr>
+
+            <tr>
+                <th>Phone</th>
+                <td th:text="${student.phone}"></td>
+            </tr>
+
+            <tr>
+                <th>Branch</th>
+                <td th:text="${student.branch}"></td>
+            </tr>
+
+            <tr>
+                <th>Year</th>
+                <td th:text="${student.year}"></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

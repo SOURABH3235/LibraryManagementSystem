@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Book</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>
+            <i class="fa-solid fa-pen-to-square"></i>
+            Edit Book
+        </h2>
+
+        <form th:action="@{/update-book}" method="post" th:object="${book}">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <input type="hidden" th:field="*{availableQuantity}"/>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Book Title</label>
+                    <input type="text" th:field="*{title}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Author</label>
+                    <input type="text" th:field="*{author}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Publisher</label>
+                    <input type="text" th:field="*{publisher}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>ISBN</label>
+                    <input type="text" th:field="*{isbn}" readonly>
+                </div>
+
+                <div class="input-group">
+
+                    <label>Category</label>
+
+                    <select th:field="*{category}">
+
+                        <option>Programming</option>
+                        <option>Database</option>
+                        <option>Networking</option>
+                        <option>Operating System</option>
+                        <option>Artificial Intelligence</option>
+                        <option>Machine Learning</option>
+                        <option>Cyber Security</option>
+                        <option>Cloud Computing</option>
+                        <option>Data Science</option>
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>Chemistry</option>
+                        <option>Novel</option>
+                        <option>Biography</option>
+                        <option>History</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Language</label>
+
+                    <select th:field="*{language}">
+                        <option>English</option>
+                        <option>Hindi</option>
+                        <option>Other</option>
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Total Quantity</label>
+                    <input type="number"
+                           th:field="*{quantity}"
+                           min="1"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <label>Publication Year</label>
+                    <input type="number"
+                           th:field="*{publicationYear}"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Description</label>
+
+                <textarea rows="5"
+                          th:field="*{description}">
+                </textarea>
+
+            </div>
+
+            <div class="button-group">
+
+                <button class="save-btn">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Update Book
+
+                </button>
+
+                <a href="/dashboard" class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

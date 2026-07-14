@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Book</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>
+            <i class="fa-solid fa-book-medical"></i>
+            Add New Book
+        </h2>
+
+        <!-- Error Message -->
+        <div th:if="${error}" class="error-message">
+            <span th:text="${error}"></span>
+        </div>
+
+       <form th:action="@{/save-book}"
+      method="post"
+      enctype="multipart/form-data"
+      th:object="${book}"
+      
+      >
+      
+            <div class="form-grid">
+
+                <!-- Title -->
+                <div class="input-group">
+                    <label>Book Title</label>
+                    <input type="text"
+                           th:field="*{title}"
+                           required>
+                </div>
+
+                <!-- Author -->
+                <div class="input-group">
+                    <label>Author</label>
+                    <input type="text"
+                           th:field="*{author}"
+                           required>
+                </div>
+
+                <!-- Publisher -->
+                <div class="input-group">
+                    <label>Publisher</label>
+                    <input type="text"
+                           th:field="*{publisher}"
+                           required>
+                </div>
+
+                <!-- ISBN -->
+                <div class="input-group">
+                    <label>ISBN</label>
+                    <input type="text"
+                           th:field="*{isbn}"
+                           required>
+                </div>
+
+                <!-- Category -->
+                <div class="input-group">
+
+                    <label>Category</label>
+
+                    <select th:field="*{category}" required>
+
+                        <option value="">-- Select Category --</option>
+
+                        <option value="Programming">Programming</option>
+                        <option value="Database">Database</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Operating System">Operating System</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Machine Learning">Machine Learning</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                        <option value="Cloud Computing">Cloud Computing</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Novel">Novel</option>
+                        <option value="Biography">Biography</option>
+                        <option value="History">History</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Language -->
+                <div class="input-group">
+
+                    <label>Language</label>
+
+                    <select th:field="*{language}" required>
+
+                        <option value="">-- Select Language --</option>
+
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Quantity -->
+                <div class="input-group">
+                    <label>Total Quantity</label>
+                    <input type="number"
+                           th:field="*{quantity}"
+                           min="1"
+                           required>
+                </div>
+
+                <!-- Publication Year -->
+                <div class="input-group">
+                    <label>Publication Year</label>
+                    <input type="number"
+                           th:field="*{publicationYear}"
+                           min="1900"
+                           max="2100"
+                           required>
+                </div>
+
+            </div>
+
+            <!-- Description -->
+            <div class="input-group">
+
+                <label>Description</label>
+
+                <textarea
+                        th:field="*{description}"
+                        rows="5"
+                        placeholder="Enter Book Description"></textarea>
+
+            </div>
+            <div class="input-group">
+
+    <label>Book Cover Image</label>
+
+    <input type="file"
+           name="imageFile"
+           accept="image/*">
+
+</div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+
+                <button type="submit" class="save-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Book
+
+                </button>
+
+                <a th:href="@{/dashboard}" class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

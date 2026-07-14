@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book Details</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="details-container">
+
+    <div class="details-card">
+
+        <div class="book-image">
+
+            <img src="/images/book.png" alt="Book">
+
+        </div>
+
+        <div class="book-info">
+
+            <h2 th:text="${book.title}"></h2>
+
+            <table>
+
+                <tr>
+                    <th>Author</th>
+                    <td th:text="${book.author}"></td>
+                </tr>
+
+                <tr>
+                    <th>Publisher</th>
+                    <td th:text="${book.publisher}"></td>
+                </tr>
+
+                <tr>
+                    <th>ISBN</th>
+                    <td th:text="${book.isbn}"></td>
+                </tr>
+
+                <tr>
+                    <th>Category</th>
+                    <td th:text="${book.category}"></td>
+                </tr>
+
+                <tr>
+                    <th>Language</th>
+                    <td th:text="${book.language}"></td>
+                </tr>
+
+                <tr>
+                    <th>Publication Year</th>
+                    <td th:text="${book.publicationYear}"></td>
+                </tr>
+
+                <tr>
+                    <th>Total Quantity</th>
+                    <td th:text="${book.quantity}"></td>
+                </tr>
+
+                <tr>
+                    <th>Available</th>
+                    <td th:text="${book.availableQuantity}"></td>
+                </tr>
+
+            </table>
+
+            <h3>Description</h3>
+
+            <p th:text="${book.description}"></p>
+
+            <br>
+
+            <a href="/dashboard" class="add-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

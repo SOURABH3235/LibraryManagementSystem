@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Header -->
+
+    <header class="dashboard-header">
+
+    <h2>📚 Library Management System</h2>
+
+    <div class="header-buttons">
+
+        <a th:href="@{/add-book}" class="add-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Book
+        </a>
+
+        <a th:href="@{/issue-book}" class="add-btn">
+            <i class="fa-solid fa-book"></i>
+            Issue Book
+        </a>
+        <a th:href="@{/issued-books}" class="add-btn">
+
+📖 Issued Books
+
+</a>
+<a th:href="@{/students}" class="add-btn">
+    <i class="fa-solid fa-users"></i>
+    Students
+</a>
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+    <!-- Statistics -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Books</h3>
+
+            <h1 th:text="${totalBooks}"></h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Available</h3>
+
+            <h1 th:text="${availableBooks}"></h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Issued</h3>
+
+            <h1 th:text="${issuedBooks}"></h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Categories</h3>
+
+            <h1 th:text="${categories}"></h1>
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <form action="/search" method="get" class="search-box">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Search by title, author or category">
+
+        <button>
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+    </form>
+
+    <!-- Table -->
+
+    <table>
+
+        <thead>
+
+        <tr>
+        
+            <th>Cover</th>
+        
+            <th>ID</th>
+
+            <th>Title</th>
+
+            <th>Author</th>
+
+            <th>Category</th>
+
+            <th>Available</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="book : ${books}">
+
+    <td>
+
+        <img th:if="${book.image != null}"
+             th:src="@{'/images/books/' + ${book.image}}"
+             width="60"
+             height="80"
+             style="border-radius:8px; object-fit:cover;">
+
+        <img th:if="${book.image == null}"
+             th:src="@{/images/no-book.png}"
+             width="60"
+             height="80"
+             style="border-radius:8px; object-fit:cover;">
+
+    </td>
+
+    <td th:text="${book.id}"></td>
+
+    <td th:text="${book.title}"></td>
+
+    <td th:text="${book.author}"></td>
+
+    <td th:text="${book.category}"></td>
+
+    <td th:text="${book.availableQuantity}"></td>
+
+    <td>
+
+        <a th:href="@{'/book/' + ${book.id}}">
+            👁
+        </a>
+
+        |
+
+        <a th:href="@{'/edit-book/' + ${book.id}}">
+            ✏
+        </a>
+
+        |
+
+        <a th:href="@{'/delete-book/' + ${book.id}}"
+           onclick="return confirm('Delete this book?')">
+            🗑
+        </a>
+
+    </td>
+    <td>
+    <img th:if="${book.image != null}"
+         th:src="@{'/images/books/' + ${bookimage}}"
+         width="60"
+         height="80"
+         style="object-fit:cover;border-radius:8px;">
+
+    <img th:if="${book.image == null}"
+         th:src="@{/images/cover.png}"
+         width="60"
+         height="80"
+         style="object-fit:cover;border-radius:8px;">
+</td>
+
+
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

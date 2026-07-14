@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/style.css}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+
+        <h2>
+
+            🎓 Student Dashboard
+
+        </h2>
+
+        <a href="/logout" class="cancel-btn">
+
+            Logout
+
+        </a>
+        <a th:href="@{/student/profile}" class="add-btn">
+
+    <i class="fa-solid fa-user"></i>
+
+    My Profile
+
+</a>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Borrowed Books</h3>
+
+<h1 th:text="${issuedBooks != null ? issuedBooks.size() : 0}">0</h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+
+                Returned Books
+
+            </h3>
+
+           <h1 th:text="${returnedBooks}">0</h1>
+        </div>
+
+        <div class="card">
+
+            <h3>
+
+                Pending Books
+
+            </h3>
+
+            <h1 th:text="${borrowedBooks}">0</h1>
+
+        </div>
+        <div class="card">
+
+    <h3>Fine Due</h3>
+
+    <h1>
+
+        ₹ <span th:text="${totalFine}"></span>
+
+    </h1>
+
+</div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>Book</th>
+
+            <th>Author</th>
+
+            <th>Status</th>
+
+            <th>Due Date</th>
+
+        </tr>
+
+        </thead>
+
+       <tbody>
+
+<tr th:if="${#lists.isEmpty(issuedBooks)}">
+
+    <td colspan="5" style="text-align:center;">
+
+        No Books Issued
+
+    </td>
+
+</tr>
+
+<tr th:each="issue : ${issuedBooks}">
+
+    <td>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+
+            <img th:src="@{'/images/books/' + ${issue.book.image}}"
+                 width="55"
+                 height="75"
+                 style="border-radius:6px;object-fit:cover;">
+
+            <span th:text="${issue.book.title}"></span>
+
+        </div>
+
+    </td>
+
+    <td th:text="${issue.book.author}"></td>
+
+    <td th:text="${issue.status}"></td>
+
+    <td th:text="${issue.dueDate}"></td>
+   
+
+</tr>
+
+</tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

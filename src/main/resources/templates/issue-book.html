@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Issue Book</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h2>📚 Issue Book</h2>
+
+<form th:action="@{/issue-book}"
+      method="post"
+      th:object="${issueBook}">
+
+<div class="input-group">
+
+<label>Select Student</label>
+
+<select th:field="*{student}" required>
+
+<option value="">Choose Student</option>
+
+<option th:each="student : ${students}"
+        th:value="${student.id}"
+        th:text="${student.name}">
+</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Select Book</label>
+
+<select th:field="*{book}" required>
+
+<option value="">Choose Book</option>
+
+<option th:each="book : ${books}"
+        th:value="${book.id}"
+        th:text="${book.title}">
+</option>
+
+</select>
+
+</div>
+
+<button type="submit"
+        class="save-btn">
+
+Issue Book
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

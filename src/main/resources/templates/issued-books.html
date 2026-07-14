@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Issued Books</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<h2>📚 Issued Books</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Student</th>
+<th>Book</th>
+<th>Issue Date</th>
+<th>Due Date</th>
+<th>Status</th>
+<th>Action</th>
+<th>Fine</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="issue : ${issuedBooks}">
+
+<td th:text="${issue.student.name}"></td>
+
+<td th:text="${issue.book.title}"></td>
+
+<td th:text="${issue.issueDate}"></td>
+
+<td th:text="${issue.dueDate}"></td>
+
+<td th:text="${issue.status}"></td>
+<td>
+
+₹ <span th:text="${issue.fine}"></span>
+
+</td>
+
+<td>
+
+<a th:if="${issue.status == 'ISSUED'}"
+   th:href="@{'/return-book/' + ${issue.id}}"
+   class="add-btn">
+
+Return
+
+</a>
+
+<span th:if="${issue.status == 'RETURNED'}">
+
+Returned
+
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>

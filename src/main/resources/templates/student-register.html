@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="home-body">
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>
+            <i class="fa-solid fa-user-plus"></i>
+            Student Registration
+        </h2>
+
+        <form th:action="@{/student/register}"
+              method="post"
+              th:object="${student}">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" th:field="*{name}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>College ID</label>
+                    <input type="text" th:field="*{collegeId}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" th:field="*{email}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone</label>
+                    <input type="text" th:field="*{phone}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Branch</label>
+                    <input type="text" th:field="*{branch}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Year</label>
+
+                    <select th:field="*{year}">
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" th:field="*{password}" required>
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit" class="save-btn">
+
+                    Register
+
+                </button>
+
+                <a th:href="@{/student/login}" class="cancel-btn">
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="home-body">
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-icon">
+            <i class="fa-solid fa-user-graduate"></i>
+        </div>
+
+        <h2>Student Login</h2>
+
+        <p>Login using your College ID and Password</p>
+
+        <div th:if="${param.error}" class="error-message">
+            Invalid College ID or Password
+        </div>
+
+        <div th:if="${param.logout}" class="success-message">
+            Logout Successful
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="input-group">
+
+                <label>College ID</label>
+
+                <input type="text"
+                       name="username"
+                       placeholder="Enter College ID"
+                       required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Enter Password"
+                       required>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Student Login
+
+            </button>
+
+        </form>
+
+        <div class="bottom-links">
+
+            <p>
+
+                New Student?
+
+                <a th:href="@{/student/register}">
+                    Register Here
+                </a>
+
+            </p>
+
+            <br>
+
+            <a th:href="@{/}">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
